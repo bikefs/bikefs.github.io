@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Bike Fix Sunday LS7 – Poster</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <style>
+    :root {
+      --navy:#172a45;
+      --teal:#59b7ad;
+      --ink:#222;
+      --bg:#f5f7fa;
+      --accent:#172a45;
+      --a4-w:210mm;
+      --a4-h:297mm;
+      --page-margin:14mm; /* print margin */
+      --leading:1.4;
+    }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family: system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell,Noto Sans,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.35; }
+  main.poster { width:100%; max-width:var(--a4-w); margin:0 auto; background:#fff; padding:10px 14px 12px; position:relative; box-shadow:0 8px 28px rgba(0,0,0,.12); }
+
+  header { margin-bottom:6px; position:relative; overflow:hidden; }
+    .photo-collage { width:100%; border-radius:4px; overflow:hidden; background:#ddd; position:relative; left:-14px; }
+    .photo-collage img { display:block; width:calc(100% + 14px); height:auto; max-height:450px; object-fit:cover; object-position:top; }
+    .brand { text-align:center; margin-bottom:8px; }
+    .brand img.logo { width:100%; max-width:160px; height:auto; }
+    .brand h1 { margin:.25em 0 0; font-size:clamp(28px,4.2vw,42px); line-height:1.05; font-weight:600; color:var(--navy); }
+    .brand h1 span { display:block; }
+    .brand .sub { margin:.1em 0 0; font-size:18px; font-weight:500; letter-spacing:.5px; color:#555; }
+
+  .top-bar { margin:0 0 6px; background:var(--navy); color:#fff; padding:7px 12px; border-radius:8px; font-size:clamp(20px,4.5vw,28px); font-weight:600; text-align:center; letter-spacing:.4px; }
+
+  .details { background:#f2f5f9; border:1px solid #d0d7de; border-radius:8px; padding:10px 12px; margin:0 0 6px; font-size:14px; line-height:1.4; display:flex; gap:14px; align-items:flex-start; flex-wrap:wrap; }
+    .details-text { flex:1 1 240px; }
+    .details p { margin:0 0 4px; }
+    .details strong { color:var(--navy); font-weight:600; }
+    .details .contact { margin-top:6px; font-size:13px; color:#333; word-break:break-word; }
+  .details-logo { width:130px; flex:0 0 auto; display:block; border-radius:8px; box-shadow:0 6px 18px rgba(0,0,0,.1); }
+
+  @media (max-width:600px) {
+    .details { flex-direction:column; align-items:flex-start; }
+  .details-logo { width:110px; }
+  }
+
+  .intro { font-weight:600; font-size:14px; margin:0 0 4px; }
+  .body-text { font-size:14px; margin:0 0 6px; line-height:1.4; }
+  .disclaimer { font-size:11px; color:#555; margin:6px 0 0; font-style:italic; text-align:center; }
+    .contact-info { font-size:14px; margin:0 0 10px; line-height:1.4; }
+    .contact-info strong { font-weight:600; }
+
+  .map-row { display:flex; gap:12px; align-items:flex-start; flex-wrap:wrap; margin-bottom:0; }
+  .map-box { flex:1 1 320px; }
+  .map-box img { width:100%; max-height:180px; object-fit:cover; border:1px solid #d0d7de; border-radius:4px; display:block; }
+
+    .qr-box { width:130px; text-align:center; }
+    .qr-box img { width:100%; height:auto; display:block; border:1px solid #e2e8f0; border-radius:8px; padding:5px; background:#fff; }
+    .qr-box .scan { font-size:11px; margin:4px 0 0; letter-spacing:.5px; color:#444; }
+
+    /* Print adjustments */
+    @media print {
+      body { background:#fff; }
+      main.poster { box-shadow:none; width:var(--a4-w); height:var(--a4-h); padding: var(--page-margin); }
+  footer, .top-bar { -webkit-print-color-adjust:exact; print-color-adjust:exact; }
+      @page { size: A4 portrait; margin:0; }
+      footer { display:none; }
+    }
+  </style>
+</head>
+<body>
+  <main class="poster" aria-label="Bike Fix Sunday LS7 promotional poster">
+    <div class="top-bar" role="banner">Bike Fix Sunday LS7</div>
+
+    <header>
+      <figure class="photo-collage" aria-label="Collage of community bike repair sessions">
+        <img src="assets/photos.png" alt="Photos of volunteers helping with community bike repairs" />
+      </figure>
+    </header>
+
+    <section class="details" aria-label="Event details">
+      <div class="details-text">
+        <p><strong>When:</strong> The last Sunday of every month, 2-4pm.</p>
+        <p><strong>Where:</strong> The Coach House, 12 Back Newton Grove, Chapeltown, Leeds LS7 4HL.</p>
+        <p><strong>Cost:</strong> £5 min recommended donation.</p>
+        <p><strong>Why:</strong> Learn to fix your bike with guidance from volunteer mechanics.</p>
+        <p class="contact"><strong>FB:</strong> Bike Fix Sunday LS7 &nbsp;|&nbsp; <strong>Email:</strong> sundayservicels7@gmail.com &nbsp;|&nbsp; <strong>Web:</strong> bikefs.org</p>
+      </div>
+      <img class="details-logo" src="assets/logo-original-green.png" alt="Bike Fix Sunday LS7 logo" />
+    </section>
+
+    <p class="body-text">Since 2020 we have been helping to fix bikes in the local community. Bring your bike along to one of our sessions and we'll try to help you fix it. We have affordable refurbished bikes for sale: check our Facebook to see what we currently have selling. Under 16s must be accompanied by an adult. See you down there!</p>
+
+    <div class="map-row" aria-label="Location and website access">
+      <div class="map-box">
+        <img src="assets/map.png" alt="Map showing location of The Coach House on Back Newton Grove in Chapeltown Leeds" />
+      </div>
+      <div class="qr-box">
+        <img src="assets/qr.png" alt="QR code linking to Bike Fix Sunday website" />
+        <div class="scan">Scan QR code for our website</div>
+      </div>
+    </div>
+
+    <p class="disclaimer">Volunteer mechanics provide guidance only; all repairs and cycling are undertaken at your own risk.</p>
+
+  </main>
+</body>
+</html>
