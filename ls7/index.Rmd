@@ -49,6 +49,12 @@ postcodes_boundary = postcodes_ls7_sf %>%
 sf::write_sf(postcodes_boundary, "ls7.geojson")
 ```
 
+<!-- december-closure-notice:start -->
+<aside role="status" style="background-color: #fff8e6; border-left: 4px solid #d97706; color: #1f2937; padding: 0.9rem 1.1rem; margin: 0 0 1.5rem 0; border-radius: 4px;">
+  <strong>Notice:</strong> We will be closed during December. We look forward to seeing you in the new year!
+</aside>
+<!-- december-closure-notice:end -->
+
 Find us at the Coach House towards the end of Back Newton Grove.
 It's just off Chapeltown Road and next to Potternewton park, where we open 2pm - 5pm on Sundays, currently the last Sunday of the month.
 <!-- We would like to open every Sunday, get in touch via email address below to help make that happen! -->
