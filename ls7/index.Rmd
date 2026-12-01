@@ -5,24 +5,13 @@ description: |
 site: distill::distill_website
 ---
 
-```{r deploy, include=FALSE}
-system("bash ./deploy.sh")
-```
-
-
 ```{r setup, include=FALSE}
 knitr::opts_chunk$set(echo = FALSE)
-
-library(tidyverse)
-library(tmap)
-tmap_mode("view")
-remotes::install_cran("distill")
 # Learn more about creating websites with Distill at:
 # https://rstudio.github.io/distill/website.html
 
 # Learn more about publishing to GitHub Pages at:
 # https://rstudio.github.io/distill/publish_website.html#github-pages
-
 ```
 
 ```{r, eval=FALSE}
@@ -49,11 +38,11 @@ postcodes_boundary = postcodes_ls7_sf %>%
 sf::write_sf(postcodes_boundary, "ls7.geojson")
 ```
 
-<!-- december-closure-notice:start -->
+<!-- scheduled-notices:start -->
 <aside role="status" style="background-color: #fff8e6; border-left: 4px solid #d97706; color: #1f2937; padding: 0.9rem 1.1rem; margin: 0 0 1.5rem 0; border-radius: 4px;">
   <strong>Notice:</strong> We will be closed during December. We look forward to seeing you in the new year!
 </aside>
-<!-- december-closure-notice:end -->
+<!-- scheduled-notices:end -->
 
 Find us at the Coach House towards the end of Back Newton Grove.
 It's just off Chapeltown Road and next to Potternewton park, where we open 2pm - 5pm on Sundays, currently the last Sunday of the month.
@@ -63,7 +52,7 @@ The map below shows we're within walking distance of lots of streets in the LS7 
 
 <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d8757.59415240981!2d-1.5367380422882952!3d53.817051403368936!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x48795bb7d6ba2bfd%3A0x59128ce8416d0422!2sThe%20Coach%20House!5e0!3m2!1sen!2suk!4v1730665827457!5m2!1sen!2suk" width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
 
-```{r map1}
+```{r map1, eval=FALSE}
 ls7 = sf::read_sf("ls7.geojson")
 m = mapview::mapview(ls7)
 # sunday_service = mapedit::drawFeatures(map = m)

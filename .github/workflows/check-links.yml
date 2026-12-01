@@ -1,0 +1,52 @@
+name: Check links and notices
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    paths:
+      - '*.Rmd'
+      - '*.md'
+      - 'ls7/*.Rmd'
+      - 'ls7/poster.html'
+      - 'ls7/card.html'
+      - 'ls7/notices.json'
+  schedule:
+    # Weekly link health check (Mondays at 09:00 UTC)
+    - cron: '0 9 * * 1'
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Validate ls7/notices.json
+        run: |
+          python3 - <<'EOF'
+          import json, pathlib
+          from datetime import date
+
+          notices = json.loads(pathlib.Path("ls7/notices.json").read_text(encoding="utf-8"))
+          assert isinstance(notices, list), "ls7/notices.json must be a JSON array"
+          for item in notices:
+              start = date.fromisoformat(item["start"])
+              end = date.fromisoformat(item["end"])
+              assert start <= end, f"Notice {item.get('id')}: start > end"
+              assert item.get("message", "").strip(), f"Notice {item.get('id')}: empty message"
+          print(f"Validated {len(notices)} notice(s).")
+          EOF
+
+      - name: Check links with lychee
+        uses: lycheeverse/lychee-action@v2
+        with:
+          args: >-
+            --verbose
+            --no-progress
+            --exclude-path site_libs
+            --exclude-path ls7/site_libs
+            --exclude 'facebook\.com'
+            index.Rmd about.Rmd README.md ls7/index.Rmd ls7/about.Rmd ls7/poster.html ls7/card.html
+          fail: true

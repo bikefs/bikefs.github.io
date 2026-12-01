@@ -1,0 +1,36 @@
+name: Update scheduled notices
+
+on:
+  schedule:
+    # Run daily at 00:00 UTC to activate or retire notices in ls7/notices.json
+    - cron: '0 0 * * *'
+  push:
+    branches: [main]
+    paths:
+      - 'ls7/notices.json'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-notices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Update notices from ls7/notices.json
+        run: python3 scripts/update_notices.py --notices ls7/notices.json ls7/index.Rmd ls7/index.html
+
+      - name: Commit and push changes
+        run: |
+          if git diff --quiet; then
+            echo "No notice changes needed."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add ls7/index.Rmd ls7/index.html
+          git commit -m "Update scheduled notices"
+          git push

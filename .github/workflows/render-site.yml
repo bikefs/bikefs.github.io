@@ -1,0 +1,52 @@
+name: Render root site
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'index.Rmd'
+      - 'about.Rmd'
+      - '_site.yml'
+  pull_request:
+    paths:
+      - 'index.Rmd'
+      - 'about.Rmd'
+      - '_site.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up R
+        uses: r-lib/actions/setup-r@v2
+        with:
+          use-public-rspm: true
+
+      - name: Set up Pandoc
+        uses: r-lib/actions/setup-pandoc@v2
+
+      - name: Install distill
+        run: Rscript -e "install.packages(c('rmarkdown', 'distill'))"
+
+      - name: Render root Distill site
+        run: Rscript -e "rmarkdown::render_site()"
+
+      - name: Commit rendered site
+        if: github.event_name != 'pull_request'
+        run: |
+          if git diff --quiet; then
+            echo "Rendered site is already up to date."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html about.html search.json site_libs
+          git commit -m "Render root site [skip ci]"
+          git push
